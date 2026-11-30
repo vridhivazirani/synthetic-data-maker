@@ -1,0 +1,787 @@
+{
+  "benchmark_timestamp": "2026-11-26T15:35:49.272241",
+  "reference_metadata": {
+    "catalog": "orbital_debris_catalog.csv",
+    "records": 1450,
+    "columns": [
+      "object_id",
+      "object_type",
+      "altitude_km",
+      "inclination_deg",
+      "eccentricity",
+      "radar_cross_section_m2",
+      "collision_risk_category",
+      "semi_major_axis_km",
+      "orbital_period_min"
+    ],
+    "risk_distribution": {
+      "Low (<10^-5)": 0.7166,
+      "Moderate (10^-5 to 10^-3)": 0.24,
+      "Critical (>10^-3)": 0.0434
+    }
+  },
+  "experiments": {
+    "Experiment A (Catalog Mirror)": {
+      "target_rows": 1450,
+      "generated_rows": 1450,
+      "generation_time_seconds": 0.013,
+      "validation_time_seconds": 0.203,
+      "overall_score": 97.7,
+      "grade": "A+",
+      "status": "PASSED",
+      "layer1_structural": {
+        "score": 100.0,
+        "passed": true,
+        "null_percentage": 0.0,
+        "duplicate_percentage": 0.0,
+        "schema_match": true
+      },
+      "layer2_statistical": {
+        "score": 90.9,
+        "passed": true,
+        "ks_passed_rate": 100.0,
+        "average_normalized_wasserstein": 0.0219,
+        "numeric_metrics": {
+          "altitude_km": {
+            "ks_statistic": 0.0179,
+            "ks_pvalue": 0.974,
+            "ks_passed": true,
+            "normalized_wasserstein": 0.0258,
+            "mean": {
+              "reference": 842.994,
+              "synthetic": 838.894,
+              "rel_error": 0.0049
+            },
+            "std": {
+              "reference": 249.554,
+              "synthetic": 248.532,
+              "rel_error": 0.0041
+            },
+            "skewness": {
+              "reference": 0.858,
+              "synthetic": 0.822
+            },
+            "kurtosis": {
+              "reference": 1.147,
+              "synthetic": 1.101
+            }
+          },
+          "inclination_deg": {
+            "ks_statistic": 0.0234,
+            "ks_pvalue": 0.8204,
+            "ks_passed": true,
+            "normalized_wasserstein": 0.0307,
+            "mean": {
+              "reference": 65.448,
+              "synthetic": 64.989,
+              "rel_error": 0.007
+            },
+            "std": {
+              "reference": 27.588,
+              "synthetic": 26.872,
+              "rel_error": 0.0259
+            },
+            "skewness": {
+              "reference": 0.16,
+              "synthetic": 0.156
+            },
+            "kurtosis": {
+              "reference": -0.029,
+              "synthetic": 0.043
+            }
+          },
+          "eccentricity": {
+            "ks_statistic": 0.0207,
+            "ks_pvalue": 0.9157,
+            "ks_passed": true,
+            "normalized_wasserstein": 0.0234,
+            "mean": {
+              "reference": 0.072,
+              "synthetic": 0.072,
+              "rel_error": 0.008
+            },
+            "std": {
+              "reference": 0.039,
+              "synthetic": 0.038,
+              "rel_error": 0.0061
+            },
+            "skewness": {
+              "reference": 0.557,
+              "synthetic": 0.503
+            },
+            "kurtosis": {
+              "reference": -0.261,
+              "synthetic": -0.384
+            }
+          },
+          "radar_cross_section_m2": {
+            "ks_statistic": 0.0,
+            "ks_pvalue": 1.0,
+            "ks_passed": true,
+            "normalized_wasserstein": 0.0,
+            "mean": {
+              "reference": 25.0,
+              "synthetic": 25.0,
+              "rel_error": 0.0
+            },
+            "std": {
+              "reference": 0.0,
+              "synthetic": 0.0,
+              "rel_error": 0.0
+            },
+            "skewness": {
+              "reference": NaN,
+              "synthetic": NaN
+            },
+            "kurtosis": {
+              "reference": NaN,
+              "synthetic": NaN
+            }
+          },
+          "semi_major_axis_km": {
+            "ks_statistic": 0.0179,
+            "ks_pvalue": 0.974,
+            "ks_passed": true,
+            "normalized_wasserstein": 0.0258,
+            "mean": {
+              "reference": 7221.134,
+              "synthetic": 7217.031,
+              "rel_error": 0.0006
+            },
+            "std": {
+              "reference": 249.554,
+              "synthetic": 248.532,
+              "rel_error": 0.0041
+            },
+            "skewness": {
+              "reference": 0.858,
+              "synthetic": 0.822
+            },
+            "kurtosis": {
+              "reference": 1.147,
+              "synthetic": 1.101
+            }
+          },
+          "orbital_period_min": {
+            "ks_statistic": 0.0179,
+            "ks_pvalue": 0.974,
+            "ks_passed": true,
+            "normalized_wasserstein": 0.0257,
+            "mean": {
+              "reference": 101.827,
+              "synthetic": 101.74,
+              "rel_error": 0.0009
+            },
+            "std": {
+              "reference": 5.315,
+              "synthetic": 5.29,
+              "rel_error": 0.0047
+            },
+            "skewness": {
+              "reference": 0.919,
+              "synthetic": 0.884
+            },
+            "kurtosis": {
+              "reference": 1.333,
+              "synthetic": 1.285
+            }
+          }
+        }
+      },
+      "layer3_relationships": {
+        "score": 98.2,
+        "passed": true,
+        "correlation_mae": 0.0176,
+        "correlation_preservation_rate": 98.2,
+        "sign_flips_count": 0
+      },
+      "layer4_domain_physics": {
+        "score": 100.0,
+        "passed": true,
+        "invalid_records_count": 0,
+        "invalid_record_percentage": 0.0,
+        "checks": [
+          {
+            "invariant": "Positive Altitude (h > 0 km)",
+            "passed": true,
+            "violating_records_count": 0,
+            "violation_percentage": 0.0,
+            "details": "Found 0 records with non-positive altitude."
+          },
+          {
+            "invariant": "Inclination Bounds [0\u00b0, 180\u00b0]",
+            "passed": true,
+            "violating_records_count": 0,
+            "violation_percentage": 0.0,
+            "details": "Found 0 records outside orbital inclination bounds [0, 180]."
+          },
+          {
+            "invariant": "Elliptical Eccentricity (0.0 <= e < 1.0)",
+            "passed": true,
+            "violating_records_count": 0,
+            "violation_percentage": 0.0,
+            "details": "Found 0 records with non-elliptical or parabolic/hyperbolic eccentricity."
+          },
+          {
+            "invariant": "Semi-Major Axis to Altitude Coupling (a \u2248 R_\u2295 + h)",
+            "passed": true,
+            "violating_records_count": 0,
+            "violation_percentage": 0.0,
+            "details": "0 records have semi-major axis diverging by >5% from altitude + Earth radius."
+          },
+          {
+            "invariant": "Kepler's Third Law (T = 2\u03c0\u221a(a\u00b3/\u03bc))",
+            "passed": true,
+            "violating_records_count": 0,
+            "violation_percentage": 0.0,
+            "details": "0 records deviate by >3% from Kepler's third law of planetary motion."
+          },
+          {
+            "invariant": "Positive Radar Cross Section (RCS > 0 m\u00b2)",
+            "passed": true,
+            "violating_records_count": 0,
+            "violation_percentage": 0.0,
+            "details": "0 records have non-positive radar cross section."
+          }
+        ]
+      },
+      "layer5_privacy": {
+        "score": 100.0,
+        "passed": true,
+        "exact_overlap_count": 0,
+        "exact_overlap_pct": 0.0,
+        "median_nearest_neighbor_distance": 0.211,
+        "nist_sp_800_226_compliance": "COMPLIANT"
+      },
+      "layer6_ml_utility": {
+        "score": 99.0,
+        "passed": true,
+        "metric": "weighted_f1",
+        "TRTR_score": 0.6054,
+        "TSTR_score": 0.5991,
+        "utility_ratio": 0.99,
+        "verdict": "RESEARCH_GRADE_UTILITY"
+      },
+      "risk_category_distribution": {
+        "reference": {
+          "Low (<10^-5)": 0.7166,
+          "Moderate (10^-5 to 10^-3)": 0.24,
+          "Critical (>10^-3)": 0.0434
+        },
+        "synthetic": {
+          "Low (<10^-5)": 0.7083,
+          "Moderate (10^-5 to 10^-3)": 0.2483,
+          "Critical (>10^-3)": 0.0434
+        }
+      }
+    },
+    "Experiment B (Scaled Operations)": {
+      "target_rows": 5000,
+      "generated_rows": 5000,
+      "generation_time_seconds": 0.021,
+      "validation_time_seconds": 0.316,
+      "overall_score": 97.9,
+      "grade": "A+",
+      "status": "PASSED",
+      "layer1_structural": {
+        "score": 100.0,
+        "passed": true,
+        "null_percentage": 0.0,
+        "duplicate_percentage": 0.0,
+        "schema_match": true
+      },
+      "layer2_statistical": {
+        "score": 90.9,
+        "passed": true,
+        "ks_passed_rate": 100.0,
+        "average_normalized_wasserstein": 0.0233,
+        "numeric_metrics": {
+          "altitude_km": {
+            "ks_statistic": 0.0213,
+            "ks_pvalue": 0.6801,
+            "ks_passed": true,
+            "normalized_wasserstein": 0.0325,
+            "mean": {
+              "reference": 842.994,
+              "synthetic": 845.682,
+              "rel_error": 0.0032
+            },
+            "std": {
+              "reference": 249.554,
+              "synthetic": 241.373,
+              "rel_error": 0.0328
+            },
+            "skewness": {
+              "reference": 0.858,
+              "synthetic": 0.79
+            },
+            "kurtosis": {
+              "reference": 1.147,
+              "synthetic": 1.1
+            }
+          },
+          "inclination_deg": {
+            "ks_statistic": 0.0091,
+            "ks_pvalue": 1.0,
+            "ks_passed": true,
+            "normalized_wasserstein": 0.0129,
+            "mean": {
+              "reference": 65.448,
+              "synthetic": 65.57,
+              "rel_error": 0.0019
+            },
+            "std": {
+              "reference": 27.588,
+              "synthetic": 27.408,
+              "rel_error": 0.0065
+            },
+            "skewness": {
+              "reference": 0.16,
+              "synthetic": 0.118
+            },
+            "kurtosis": {
+              "reference": -0.029,
+              "synthetic": -0.093
+            }
+          },
+          "eccentricity": {
+            "ks_statistic": 0.0217,
+            "ks_pvalue": 0.6528,
+            "ks_passed": true,
+            "normalized_wasserstein": 0.0292,
+            "mean": {
+              "reference": 0.072,
+              "synthetic": 0.073,
+              "rel_error": 0.015
+            },
+            "std": {
+              "reference": 0.039,
+              "synthetic": 0.039,
+              "rel_error": 0.0002
+            },
+            "skewness": {
+              "reference": 0.557,
+              "synthetic": 0.53
+            },
+            "kurtosis": {
+              "reference": -0.261,
+              "synthetic": -0.33
+            }
+          },
+          "radar_cross_section_m2": {
+            "ks_statistic": 0.0,
+            "ks_pvalue": 1.0,
+            "ks_passed": true,
+            "normalized_wasserstein": 0.0,
+            "mean": {
+              "reference": 25.0,
+              "synthetic": 25.0,
+              "rel_error": 0.0
+            },
+            "std": {
+              "reference": 0.0,
+              "synthetic": 0.0,
+              "rel_error": 0.0
+            },
+            "skewness": {
+              "reference": NaN,
+              "synthetic": NaN
+            },
+            "kurtosis": {
+              "reference": NaN,
+              "synthetic": NaN
+            }
+          },
+          "semi_major_axis_km": {
+            "ks_statistic": 0.0213,
+            "ks_pvalue": 0.6801,
+            "ks_passed": true,
+            "normalized_wasserstein": 0.0325,
+            "mean": {
+              "reference": 7221.134,
+              "synthetic": 7223.819,
+              "rel_error": 0.0004
+            },
+            "std": {
+              "reference": 249.554,
+              "synthetic": 241.373,
+              "rel_error": 0.0328
+            },
+            "skewness": {
+              "reference": 0.858,
+              "synthetic": 0.79
+            },
+            "kurtosis": {
+              "reference": 1.147,
+              "synthetic": 1.1
+            }
+          },
+          "orbital_period_min": {
+            "ks_statistic": 0.0213,
+            "ks_pvalue": 0.6801,
+            "ks_passed": true,
+            "normalized_wasserstein": 0.0324,
+            "mean": {
+              "reference": 101.827,
+              "synthetic": 101.88,
+              "rel_error": 0.0005
+            },
+            "std": {
+              "reference": 5.315,
+              "synthetic": 5.137,
+              "rel_error": 0.0334
+            },
+            "skewness": {
+              "reference": 0.919,
+              "synthetic": 0.852
+            },
+            "kurtosis": {
+              "reference": 1.333,
+              "synthetic": 1.282
+            }
+          }
+        }
+      },
+      "layer3_relationships": {
+        "score": 99.6,
+        "passed": true,
+        "correlation_mae": 0.0045,
+        "correlation_preservation_rate": 99.6,
+        "sign_flips_count": 0
+      },
+      "layer4_domain_physics": {
+        "score": 100.0,
+        "passed": true,
+        "invalid_records_count": 0,
+        "invalid_record_percentage": 0.0,
+        "checks": [
+          {
+            "invariant": "Positive Altitude (h > 0 km)",
+            "passed": true,
+            "violating_records_count": 0,
+            "violation_percentage": 0.0,
+            "details": "Found 0 records with non-positive altitude."
+          },
+          {
+            "invariant": "Inclination Bounds [0\u00b0, 180\u00b0]",
+            "passed": true,
+            "violating_records_count": 0,
+            "violation_percentage": 0.0,
+            "details": "Found 0 records outside orbital inclination bounds [0, 180]."
+          },
+          {
+            "invariant": "Elliptical Eccentricity (0.0 <= e < 1.0)",
+            "passed": true,
+            "violating_records_count": 0,
+            "violation_percentage": 0.0,
+            "details": "Found 0 records with non-elliptical or parabolic/hyperbolic eccentricity."
+          },
+          {
+            "invariant": "Semi-Major Axis to Altitude Coupling (a \u2248 R_\u2295 + h)",
+            "passed": true,
+            "violating_records_count": 0,
+            "violation_percentage": 0.0,
+            "details": "0 records have semi-major axis diverging by >5% from altitude + Earth radius."
+          },
+          {
+            "invariant": "Kepler's Third Law (T = 2\u03c0\u221a(a\u00b3/\u03bc))",
+            "passed": true,
+            "violating_records_count": 0,
+            "violation_percentage": 0.0,
+            "details": "0 records deviate by >3% from Kepler's third law of planetary motion."
+          },
+          {
+            "invariant": "Positive Radar Cross Section (RCS > 0 m\u00b2)",
+            "passed": true,
+            "violating_records_count": 0,
+            "violation_percentage": 0.0,
+            "details": "0 records have non-positive radar cross section."
+          }
+        ]
+      },
+      "layer5_privacy": {
+        "score": 100.0,
+        "passed": true,
+        "exact_overlap_count": 0,
+        "exact_overlap_pct": 0.0,
+        "median_nearest_neighbor_distance": 0.211,
+        "nist_sp_800_226_compliance": "COMPLIANT"
+      },
+      "layer6_ml_utility": {
+        "score": 98.7,
+        "passed": true,
+        "metric": "weighted_f1",
+        "TRTR_score": 0.6054,
+        "TSTR_score": 0.5975,
+        "utility_ratio": 0.987,
+        "verdict": "RESEARCH_GRADE_UTILITY"
+      },
+      "risk_category_distribution": {
+        "reference": {
+          "Low (<10^-5)": 0.7166,
+          "Moderate (10^-5 to 10^-3)": 0.24,
+          "Critical (>10^-3)": 0.0434
+        },
+        "synthetic": {
+          "Low (<10^-5)": 0.7134,
+          "Moderate (10^-5 to 10^-3)": 0.2412,
+          "Critical (>10^-3)": 0.0454
+        }
+      }
+    },
+    "Experiment C (Stress Catalog)": {
+      "target_rows": 10000,
+      "generated_rows": 10000,
+      "generation_time_seconds": 0.028,
+      "validation_time_seconds": 0.523,
+      "overall_score": 98.0,
+      "grade": "A+",
+      "status": "PASSED",
+      "layer1_structural": {
+        "score": 100.0,
+        "passed": true,
+        "null_percentage": 0.0,
+        "duplicate_percentage": 0.0,
+        "schema_match": true
+      },
+      "layer2_statistical": {
+        "score": 91.3,
+        "passed": true,
+        "ks_passed_rate": 100.0,
+        "average_normalized_wasserstein": 0.0095,
+        "numeric_metrics": {
+          "altitude_km": {
+            "ks_statistic": 0.007,
+            "ks_pvalue": 1.0,
+            "ks_passed": true,
+            "normalized_wasserstein": 0.0101,
+            "mean": {
+              "reference": 842.994,
+              "synthetic": 841.17,
+              "rel_error": 0.0022
+            },
+            "std": {
+              "reference": 249.554,
+              "synthetic": 247.187,
+              "rel_error": 0.0095
+            },
+            "skewness": {
+              "reference": 0.858,
+              "synthetic": 0.824
+            },
+            "kurtosis": {
+              "reference": 1.147,
+              "synthetic": 1.07
+            }
+          },
+          "inclination_deg": {
+            "ks_statistic": 0.0068,
+            "ks_pvalue": 1.0,
+            "ks_passed": true,
+            "normalized_wasserstein": 0.0118,
+            "mean": {
+              "reference": 65.448,
+              "synthetic": 65.206,
+              "rel_error": 0.0037
+            },
+            "std": {
+              "reference": 27.588,
+              "synthetic": 27.386,
+              "rel_error": 0.0073
+            },
+            "skewness": {
+              "reference": 0.16,
+              "synthetic": 0.104
+            },
+            "kurtosis": {
+              "reference": -0.029,
+              "synthetic": -0.058
+            }
+          },
+          "eccentricity": {
+            "ks_statistic": 0.0127,
+            "ks_pvalue": 0.9849,
+            "ks_passed": true,
+            "normalized_wasserstein": 0.015,
+            "mean": {
+              "reference": 0.072,
+              "synthetic": 0.071,
+              "rel_error": 0.0067
+            },
+            "std": {
+              "reference": 0.039,
+              "synthetic": 0.038,
+              "rel_error": 0.0066
+            },
+            "skewness": {
+              "reference": 0.557,
+              "synthetic": 0.574
+            },
+            "kurtosis": {
+              "reference": -0.261,
+              "synthetic": -0.235
+            }
+          },
+          "radar_cross_section_m2": {
+            "ks_statistic": 0.0,
+            "ks_pvalue": 1.0,
+            "ks_passed": true,
+            "normalized_wasserstein": 0.0,
+            "mean": {
+              "reference": 25.0,
+              "synthetic": 25.0,
+              "rel_error": 0.0
+            },
+            "std": {
+              "reference": 0.0,
+              "synthetic": 0.0,
+              "rel_error": 0.0
+            },
+            "skewness": {
+              "reference": NaN,
+              "synthetic": NaN
+            },
+            "kurtosis": {
+              "reference": NaN,
+              "synthetic": NaN
+            }
+          },
+          "semi_major_axis_km": {
+            "ks_statistic": 0.007,
+            "ks_pvalue": 1.0,
+            "ks_passed": true,
+            "normalized_wasserstein": 0.0101,
+            "mean": {
+              "reference": 7221.134,
+              "synthetic": 7219.307,
+              "rel_error": 0.0003
+            },
+            "std": {
+              "reference": 249.554,
+              "synthetic": 247.187,
+              "rel_error": 0.0095
+            },
+            "skewness": {
+              "reference": 0.858,
+              "synthetic": 0.824
+            },
+            "kurtosis": {
+              "reference": 1.147,
+              "synthetic": 1.07
+            }
+          },
+          "orbital_period_min": {
+            "ks_statistic": 0.007,
+            "ks_pvalue": 1.0,
+            "ks_passed": true,
+            "normalized_wasserstein": 0.0102,
+            "mean": {
+              "reference": 101.827,
+              "synthetic": 101.787,
+              "rel_error": 0.0004
+            },
+            "std": {
+              "reference": 5.315,
+              "synthetic": 5.262,
+              "rel_error": 0.0099
+            },
+            "skewness": {
+              "reference": 0.919,
+              "synthetic": 0.885
+            },
+            "kurtosis": {
+              "reference": 1.333,
+              "synthetic": 1.249
+            }
+          }
+        }
+      },
+      "layer3_relationships": {
+        "score": 99.6,
+        "passed": true,
+        "correlation_mae": 0.004,
+        "correlation_preservation_rate": 99.6,
+        "sign_flips_count": 0
+      },
+      "layer4_domain_physics": {
+        "score": 100.0,
+        "passed": true,
+        "invalid_records_count": 0,
+        "invalid_record_percentage": 0.0,
+        "checks": [
+          {
+            "invariant": "Positive Altitude (h > 0 km)",
+            "passed": true,
+            "violating_records_count": 0,
+            "violation_percentage": 0.0,
+            "details": "Found 0 records with non-positive altitude."
+          },
+          {
+            "invariant": "Inclination Bounds [0\u00b0, 180\u00b0]",
+            "passed": true,
+            "violating_records_count": 0,
+            "violation_percentage": 0.0,
+            "details": "Found 0 records outside orbital inclination bounds [0, 180]."
+          },
+          {
+            "invariant": "Elliptical Eccentricity (0.0 <= e < 1.0)",
+            "passed": true,
+            "violating_records_count": 0,
+            "violation_percentage": 0.0,
+            "details": "Found 0 records with non-elliptical or parabolic/hyperbolic eccentricity."
+          },
+          {
+            "invariant": "Semi-Major Axis to Altitude Coupling (a \u2248 R_\u2295 + h)",
+            "passed": true,
+            "violating_records_count": 0,
+            "violation_percentage": 0.0,
+            "details": "0 records have semi-major axis diverging by >5% from altitude + Earth radius."
+          },
+          {
+            "invariant": "Kepler's Third Law (T = 2\u03c0\u221a(a\u00b3/\u03bc))",
+            "passed": true,
+            "violating_records_count": 0,
+            "violation_percentage": 0.0,
+            "details": "0 records deviate by >3% from Kepler's third law of planetary motion."
+          },
+          {
+            "invariant": "Positive Radar Cross Section (RCS > 0 m\u00b2)",
+            "passed": true,
+            "violating_records_count": 0,
+            "violation_percentage": 0.0,
+            "details": "0 records have non-positive radar cross section."
+          }
+        ]
+      },
+      "layer5_privacy": {
+        "score": 100.0,
+        "passed": true,
+        "exact_overlap_count": 0,
+        "exact_overlap_pct": 0.0,
+        "median_nearest_neighbor_distance": 0.212,
+        "nist_sp_800_226_compliance": "COMPLIANT"
+      },
+      "layer6_ml_utility": {
+        "score": 99.0,
+        "passed": true,
+        "metric": "weighted_f1",
+        "TRTR_score": 0.6054,
+        "TSTR_score": 0.5991,
+        "utility_ratio": 0.99,
+        "verdict": "RESEARCH_GRADE_UTILITY"
+      },
+      "risk_category_distribution": {
+        "reference": {
+          "Low (<10^-5)": 0.7166,
+          "Moderate (10^-5 to 10^-3)": 0.24,
+          "Critical (>10^-3)": 0.0434
+        },
+        "synthetic": {
+          "Low (<10^-5)": 0.7195,
+          "Moderate (10^-5 to 10^-3)": 0.2369,
+          "Critical (>10^-3)": 0.0436
+        }
+      }
+    }
+  }
+}

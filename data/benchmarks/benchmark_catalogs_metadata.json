@@ -1,0 +1,73 @@
+{
+  "healthcare": {
+    "domain": "Healthcare & Clinical Informatics",
+    "dataset_name": "healthcare_patient_cohort.csv",
+    "records": 2000,
+    "columns": [
+      "patient_id",
+      "age",
+      "gender",
+      "bmi",
+      "systolic_bp",
+      "fasting_glucose_mg_dl",
+      "cholesterol_total",
+      "smoking_status",
+      "hypertension",
+      "readmitted_30d"
+    ],
+    "target": "readmitted_30d",
+    "positive_rate": 0.0805,
+    "missing_columns": [
+      "bmi",
+      "fasting_glucose_mg_dl",
+      "cholesterol_total"
+    ],
+    "sha256": "048e707b2b991c975b8f6eee74a85627e5d4f12083072627476c43506d52dc2d"
+  },
+  "finance": {
+    "domain": "Finance & Fraud Detection",
+    "dataset_name": "financial_transactions_catalog.csv",
+    "records": 2500,
+    "columns": [
+      "transaction_id",
+      "account_type",
+      "channel",
+      "amount",
+      "account_balance",
+      "credit_score",
+      "merchant_risk_score",
+      "is_international",
+      "is_fraud"
+    ],
+    "target": "is_fraud",
+    "fraud_rate": 0.0144,
+    "max_amount": 23250.62,
+    "zero_balance_pct": 18.88,
+    "sha256": "4daebcec5e8529c1643f7cf5883e081295be33ce4e77047d7a9e84dd540786cb"
+  },
+  "retail": {
+    "domain": "Retail & Customer Analytics",
+    "dataset_name": "retail_customer_churn.csv",
+    "records": 2200,
+    "columns": [
+      "customer_id",
+      "customer_segment",
+      "preferred_category",
+      "annual_income",
+      "monthly_orders",
+      "average_order_value",
+      "returns_ratio",
+      "support_tickets",
+      "churned"
+    ],
+    "target": "churned",
+    "churn_rate": 0.32,
+    "sha256": "187b809eb82a8aa700f408acff9a7e993165fab1ccb0bc37fba22613ba692325"
+  },
+  "orbital_debris": {
+    "domain": "Space Science & Astrodynamics",
+    "dataset_name": "orbital_debris_catalog.csv",
+    "records": 1450,
+    "sha256": "4cc4134df839f412d940184f2a2d1248db03fa4128de57978d334b4d23dd4994"
+  }
+}

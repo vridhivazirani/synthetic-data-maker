@@ -1,0 +1,42 @@
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Node & Next.js
+node_modules/
+frontend/node_modules/
+.next/
+frontend/.next/
+out/
+frontend/out/
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+synthiq.db
+
+# OS & Environment
+.DS_Store
+Thumbs.db
+.env
+.env.local
+.env.*.local
+*.log
+
+# Exported files & outputs
+output.csv
+output.json
+output.xlsx
+output.sql
